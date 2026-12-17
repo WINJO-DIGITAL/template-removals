@@ -1,0 +1,36 @@
+# Vanguard House Removals (WINJO Digital Template Preview)
+
+> Example content for a WINJO Digital house removals and storage website template. The business name, phone numbers, reviews and details are demonstration data, not a real company.
+
+Vanguard House Removals is a demonstration removals business serving Lancashire and the UK-wide market, offering house moves, packing, furniture dismantling and reassembly, single item transport, storage and long-distance UK moves.
+
+## Contact (demo)
+- Phone: 01253 496002
+- WhatsApp: 07700 900102
+- Email: hello@example.com
+- Based in: Blackpool, Lancashire
+
+## Services
+- House Moves
+- Packing Service
+- Furniture Dismantling and Reassembly
+- Single Items
+- Storage (short and long term)
+- Long-Distance UK Moves
+
+## How moving day works
+1. Instant quote via the online quote form, phone or WhatsApp
+2. Home or video survey
+3. Careful pack and load
+4. Unload and settle in
+
+## What affects the price
+Distance, volume of belongings, access (floors, lifts, parking), packing and extras, date and timing, and crew size.
+
+## Areas covered
+Blackpool, Lytham St Annes, Poulton-le-Fylde, Cleveleys, Fleetwood, Preston, Lancaster, Morecambe, Chorley, Southport, Ormskirk, Garstang, Kirkham, Thornton, Leyland, and UK-wide.
+
+## Key pages
+- [Home and free quote](https://template-removals.vercel.app/#quote)
+- [Services](https://template-removals.vercel.app/#services)
+- [FAQ](https://template-removals.vercel.app/#faq)
