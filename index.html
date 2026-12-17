@@ -13,7 +13,11 @@
   <meta property="og:title" content="Vanguard House Removals | House Removals &amp; Storage">
   <meta property="og:description" content="Careful, fully insured house removals, packing and storage across Lancashire and the UK. Free quote in under a minute.">
   <meta property="og:url" content="https://template-removals.vercel.app/">
-  <meta property="og:image" content="https://template-removals.vercel.app/assets/og-image.svg">
+  <meta property="og:image" content="https://template-removals.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vanguard House Removals – Stress-free house moves, handled with care.">
+  <meta name="twitter:image" content="https://template-removals.vercel.app/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +94,9 @@
         </div>
 
         <div class="hero-visual">
+          <figure class="hero-photo" id="hero-photo" hidden>
+            <img id="hero-photo-img" src="assets/images/removal-van-suburban-street.jpg" alt="Removals driver carrying stacked cardboard boxes beside a van parked on a residential street" width="1400" height="788" fetchpriority="high" decoding="async">
+          </figure>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 520 300" role="img" focusable="false">
               <defs>
@@ -170,6 +177,17 @@
           <p class="lead">From a single sofa to a full family home, we'll plan it, pack it and move it with care.</p>
         </div>
         <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="section section-gallery" id="gallery" data-feature="showGallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-gallery-eyebrow>Careful Hands</p>
+          <h2 id="gallery-title" data-gallery-title>Packed, protected and moved with care</h2>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
 
@@ -310,15 +328,22 @@
                 <input id="q-email" name="email" type="email" autocomplete="email" maxlength="120">
                 <p class="error" data-error-for="email" hidden>Please enter a valid email address.</p>
               </div>
+              <!-- Honeypot: hidden from people, filled in by bots. Leave it empty. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="q-hp">Leave this field empty</label>
+                <input id="q-hp" name="_hp" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="send-actions send-primary" data-feature="showEmailForm">
+                <button class="btn btn-primary btn-lg btn-block" id="send-enquiry" type="button"><span class="ico" data-icon="mail" aria-hidden="true"></span> Send My Quote Request</button>
+              </div>
+              <p class="send-or" data-feature="showEmailForm">or send it yourself:</p>
               <div class="send-actions">
                 <a class="btn btn-whatsapp btn-lg" id="send-whatsapp" data-feature="showWhatsApp" href="#" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp" aria-hidden="true"></span> Send Quote via WhatsApp</a>
                 <a class="btn btn-outline btn-lg" id="send-email" href="#"><span class="ico" data-icon="mail" aria-hidden="true"></span> Send by Email</a>
                 <button class="btn btn-ghost btn-lg" id="copy-summary" type="button">Copy Summary</button>
               </div>
-              <p class="privacy-note">We'll only use your details to reply about your move. Nothing is sent until you choose to send it.</p>
-              <div class="sent-panel" id="sent-panel" hidden role="status">
-                <strong>Your quote request is ready.</strong> If WhatsApp or your email app didn't open, call us on <a data-phone-link href="tel:+441253496002"><span data-phone-text>01253 496002</span></a>.
-              </div>
+              <p class="privacy-note">We'll only use your details to reply about your move.</p>
+              <div class="sent-panel" id="sent-panel" hidden role="status"></div>
             </fieldset>
 
             <div class="wizard-nav">

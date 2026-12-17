@@ -417,3 +417,41 @@ input[aria-invalid=true] { border-color: #dc2626; }
   .starter-card h2 { margin-bottom: 10px; }
   .preview-banner { font-size: .76rem; padding: 6px 12px; }
 }
+
+/* =====================================================================
+   Photos, gallery and enquiry states (upgrade)
+   ===================================================================== */
+.hero-photo { margin: 0 0 -34px; position: relative; padding: 0 18px; }
+.hero-photo img {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center;
+  border-radius: 20px; border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.7);
+}
+.hero-photo + .starter-card, .hero-art + .starter-card { position: relative; z-index: 2; }
+.hero-visual .starter-card { margin-inline: 0; }
+
+.section-gallery { padding-top: clamp(44px, 6vw, 72px); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery-item { margin: 0; border-radius: var(--radius); overflow: hidden; background: #e2e8f0; box-shadow: var(--shadow); aspect-ratio: 4 / 3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .4s ease; }
+.gallery-item:hover img { transform: scale(1.03); }
+
+.hp-field { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.send-primary { margin-top: 6px; }
+.send-primary .btn[disabled] { opacity: .75; cursor: progress; transform: none; }
+.send-or { margin: 14px 0 8px; font-size: .88rem; color: var(--c-muted); font-weight: 600; }
+.sent-panel.is-demo { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+.sent-panel.is-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.demo-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--c-accent); color: var(--c-navy); padding: 2px 8px; border-radius: 999px; margin: 0 4px; vertical-align: middle; }
+
+@media (max-width: 860px) {
+  .hero-visual .hero-photo { order: 5; padding: 0; margin: 0; }
+  .hero-photo img { aspect-ratio: 16 / 9; border-radius: 16px; }
+  .hero-copy .hero-points { order: 6; }
+  .hero-copy .hero-actions { order: 7; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
+@media (max-width: 560px) {
+  .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gallery-item { aspect-ratio: 16 / 10; }
+}

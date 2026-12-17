@@ -14,7 +14,10 @@ A fast, mobile-first website template for UK house removals and storage business
 | `index.html` | Page structure. Contains fallback copy and the static structured data. |
 | `styles.css` | All styling, driven by CSS variables that `site-config.js` can override. |
 | `app.js` | Renders content from the config, applies the theme and runs the quote wizard. Leave untouched when rebranding. |
-| `assets/` | SVG favicon and social share image. |
+| `assets/` | SVG favicon. |
+| `assets/images/` | Local royalty-free photos (hero + gallery), paths set in `site-config.js`. |
+| `og-image.png` | 1200 × 630 social share image used by `og:image` and `twitter:image`. |
+| `api/enquiry.js` | Vercel serverless function that emails quote requests via Resend. |
 | `vercel.json` | Clean URLs and security headers. |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Search engine and AI search files. Update the domain when a client uses their own. |
 
@@ -30,7 +33,7 @@ A fast, mobile-first website template for UK house removals and storage business
    - `quote.storageKey`: give each client a unique key so saved quotes don't clash.
 3. Set `preview.enabled: false` to hide the "Template Preview" banner.
 4. Replace the demo domain in `index.html` (canonical, Open Graph), `robots.txt`, `sitemap.xml` and `llms.txt`.
-5. Swap `assets/og-image.svg` for a client share image if you like (1200 × 630).
+5. Swap `og-image.png` (1200 × 630) for a client share image if you like.
 6. Deploy to Vercel. It's a static site, so there is no build command and the output directory is the root.
 
 ## Feature switches (`features`)
@@ -75,3 +78,25 @@ python3 -m http.server 8080
 - Replace demo phone numbers (Ofcom drama range) and `hello@example.com`.
 - Add real photos of the crew and vans if the client has them (the template uses SVG illustrations, so there are no broken images).
 - Add a privacy notice if the client collects personal data.
+
+## Email enquiries (Resend)
+
+The quote wizard's **Send My Quote Request** button posts the enquiry to `/api/enquiry`, which emails it using [Resend](https://resend.com). The WhatsApp, email-app and copy buttons stay available as alternatives.
+
+Add these in **Vercel → Project → Settings → Environment Variables**, then redeploy:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes, for live email | Your Resend API key. |
+| `ENQUIRY_TO_EMAIL` | Yes, for live email | Inbox that receives enquiries. Separate multiple addresses with commas. |
+| `ENQUIRY_FROM_EMAIL` | No | Sender, e.g. `Website <quotes@your-verified-domain.co.uk>`. Defaults to `Website Enquiries <onboarding@resend.dev>` (Resend's test sender only delivers to your own Resend account email). |
+
+**Demo mode:** if `RESEND_API_KEY` or `ENQUIRY_TO_EMAIL` is missing, the endpoint returns HTTP 200 `{ "ok": true, "mode": "demo", ... }` and sends nothing. The page then tells the visitor it is a demo preview and offers WhatsApp, email or phone instead.
+
+Spam protection: a hidden honeypot field (`_hp`) makes the endpoint silently ignore bot submissions. Names, phone numbers and emails are validated on the page and again on the server. All visitor input is HTML-escaped in the email.
+
+To hide the email button, set `features.showEmailForm: false` in `site-config.js`.
+
+## Photos
+
+The hero photo and gallery photos are royalty-free images from Pexels, stored locally in `assets/images/`. Replace them with the client's own photos (ideally 1400px wide, under 300KB) and update the paths and alt text in `site-config.js` (`hero.image`, `gallery.photos`). Set `features.showGallery: false` to hide the gallery. Leave `hero.image.src` empty to fall back to the built-in SVG illustration.

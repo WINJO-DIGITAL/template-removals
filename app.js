@@ -109,6 +109,30 @@
   var hp = $("#hero-points");
   if (hp) hp.innerHTML = (get(C, "hero.points", []) || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
 
+  /* ---------------- Photos ---------------- */
+  (function heroPhoto() {
+    var img = get(C, "hero.image", null);
+    var fig = $("#hero-photo"), art = $(".hero-art"), el = $("#hero-photo-img");
+    if (img && img.src && fig && el) {
+      el.src = img.src;
+      el.alt = img.alt || "";
+      fig.hidden = false;
+      if (art) art.hidden = true;
+      el.addEventListener("error", function () { fig.hidden = true; if (art) art.hidden = false; });
+    }
+  })();
+  (function gallery() {
+    var g = $("#gallery-grid");
+    if (!g) return;
+    var photos = (get(C, "gallery.photos", []) || []).filter(function (p) { return p && p.src; });
+    setAll("[data-gallery-eyebrow]", get(C, "gallery.eyebrow"));
+    setAll("[data-gallery-title]", get(C, "gallery.title"));
+    if (!photos.length) { var sec = $("#gallery"); if (sec) sec.hidden = true; return; }
+    g.innerHTML = photos.map(function (p) {
+      return '<figure class="gallery-item"><img src="' + esc(p.src) + '" alt="' + esc(p.alt || "") + '" width="1400" height="934" loading="lazy" decoding="async"></figure>';
+    }).join("");
+  })();
+
   /* ---------------- Trust ---------------- */
   var tg = $("#trust-grid");
   if (tg) tg.innerHTML = (C.trust || []).map(function (t) {
@@ -413,8 +437,63 @@
     var guardSend = function (e) {
       if (!validateContact()) { e.preventDefault(); return; }
       updateSendLinks();
-      $("#sent-panel").hidden = false;
+      showPanel("success", "<strong>Your quote request is ready.</strong> If WhatsApp or your email app didn't open, " + phoneFallback + ".");
     };
+    var enquiryBtn = $("#send-enquiry");
+    var panel = $("#sent-panel");
+    var showPanel = function (kind, html) {
+      panel.className = "sent-panel is-" + kind;
+      panel.innerHTML = html;
+      panel.hidden = false;
+    };
+    var phoneFallback = 'call us on <a data-phone-link href="tel:' + esc(tel) + '">' + esc(contact.phoneDisplay || "") + "</a>";
+    var enquiryPayload = function () {
+      var s = sizeById(state.size);
+      var floor = function (f, lift) { return f ? f + (lift === "Yes" ? " (lift)" : "") : ""; };
+      return {
+        name: state.name, phone: state.phone, email: state.email,
+        moveSize: s ? s.label : "",
+        from: state.from, to: state.to,
+        floorFrom: floor(state.floorFrom, state.liftFrom), floorTo: floor(state.floorTo, state.liftTo),
+        access: state.access,
+        date: state.dateUnsure ? "Not decided yet" : fmtDate(state.date),
+        flexibility: state.flexibility,
+        extras: state.extras.map(extraLabel).join(", "),
+        notes: state.notes,
+        summary: messageText(),
+        brand: brand.name || "",
+        page: location.href,
+        _hp: ($("#q-hp") || {}).value || ""
+      };
+    };
+    if (enquiryBtn) enquiryBtn.addEventListener("click", function () {
+      if (!validateContact()) return;
+      var label = enquiryBtn.innerHTML;
+      enquiryBtn.disabled = true;
+      enquiryBtn.textContent = "Sending…";
+      fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(enquiryPayload())
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+      }).then(function (res) {
+        if (res.ok && res.body && res.body.ok) {
+          if (res.body.mode === "demo") {
+            showPanel("demo", "<strong>Thanks, " + esc(state.name.split(" ")[0]) + "! Your quote request was received.</strong> <span class='demo-tag'>Demo preview mode</span> Email delivery isn't connected on this template preview yet, so nothing was emailed. You can still send your details using the WhatsApp or email buttons, or " + phoneFallback + ".");
+          } else {
+            showPanel("success", "<strong>Thanks, " + esc(state.name.split(" ")[0]) + "! Your quote request has been sent.</strong> We'll be in touch shortly. If it's urgent, " + phoneFallback + ".");
+          }
+          enquiryBtn.textContent = "Request Sent ✓";
+        } else {
+          throw new Error((res.body && res.body.error) || "Request failed");
+        }
+      }).catch(function () {
+        showPanel("error", "<strong>Sorry, we couldn't send your request just now.</strong> Please try WhatsApp or email below, or " + phoneFallback + ".");
+        enquiryBtn.disabled = false;
+        enquiryBtn.innerHTML = label;
+      });
+    });
     var waBtn = $("#send-whatsapp"); if (waBtn) waBtn.addEventListener("click", guardSend);
     $("#send-email").addEventListener("click", guardSend);
     $("#copy-summary").addEventListener("click", function () {

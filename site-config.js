@@ -77,6 +77,9 @@ window.SITE_CONFIG = {
     showProcess: true,
     showFaq: true,
     showStickyBar: true,
+    showGallery: true,
+    // Show the "Send My Quote Request" button that emails the enquiry via /api/enquiry.
+    showEmailForm: true,
     showTemplateBanner: true,
   },
 
@@ -91,6 +94,25 @@ window.SITE_CONFIG = {
     points: ["Free, no-obligation quotes", "Protective blankets & covers included", "Home or video survey available"],
     starterTitle: "Where are you moving?",
     starterCta: "Start My Free Quote",
+    // Hero photo (local file in assets/images). Leave src empty to use the built-in SVG illustration.
+    image: {
+      src: "assets/images/removal-van-suburban-street.jpg",
+      alt: "Removals driver carrying stacked cardboard boxes beside a van parked on a residential street",
+    },
+  },
+
+  /* ------------------------------------------------------------------
+   * PHOTO GALLERY (local royalty-free photos in assets/images)
+   * Set features.showGallery:false to hide. Use 3 photos for a balanced row.
+   * ---------------------------------------------------------------- */
+  gallery: {
+    eyebrow: "Careful Hands",
+    title: "Packed, protected and moved with care",
+    photos: [
+      { src: "assets/images/movers-unloading-van.jpg", alt: "Two movers passing a cardboard box out of the back of a removals van" },
+      { src: "assets/images/couple-packing-labelled-boxes.jpg", alt: "Couple packing and labelling cardboard boxes ready for moving day" },
+      { src: "assets/images/packed-boxes-in-new-home.jpg", alt: "Labelled moving boxes and a taped packing box in a bright living room" },
+    ],
   },
 
   /* ------------------------------------------------------------------
